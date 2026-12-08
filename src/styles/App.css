@@ -363,6 +363,115 @@
   
 }
 
+#about,
+#artists,
+#koncerty,
+#contact {
+  scroll-margin-top: 100px;
+}
+
 .dark #about {
   background-color: rgb(34, 34, 34);
+}
+
+.artists-section {
+  padding: 32px 20px;
+}
+
+.artists-section h2 {
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.artists-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 32px;
+}
+
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+
+.artist-card {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  cursor: pointer;
+  font: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.artist-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.artist-card.selected {
+  border-color: #1a5c84;
+  box-shadow: 0 0 0 2px #1a5c84, 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.artist-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-color), #8ecae6 35%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  font-size: 30px;
+}
+
+.artist-detail h3 {
+  margin: 0 0 20px;
+}
+
+.artist-detail-genre,
+.artist-detail-credit {
+  margin-top: 24px;
+}
+
+.artist-detail a {
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  .artists-layout {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .artist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .artist-detail {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .artist-detail {
+    font-size: 18px;
+  }
 }

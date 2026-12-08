@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import AboutSection from './components/AboutSection';
+import ArtistsSection from './components/ArtistsSection';
 import Footer from './components/Footer';
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
 
       <main className="main-content">
         <AboutSection />
+        <ArtistsSection />
       </main>
 
       <Footer />
