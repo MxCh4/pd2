@@ -329,6 +329,11 @@
 .app section,
 .app footer {
   background-color: var(--bg-color);
+
+}
+
+.app footer {
+  font-size: 15px;
 }
 
 .app table {
@@ -488,7 +493,9 @@
 .concert-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 20px;
+  font-size: 25px;
+  
+
 }
 
 .concert-table th,
@@ -496,6 +503,86 @@
   padding: 12px 16px;
   border: 1px solid var(--border-color);
   text-align: center;
+}
+
+.app .contact-section {
+  padding: 32px 20px;
+  font-size: 20px;
+  background-color: color-mix(in srgb, var(--surface-color), #8ecae6 35%);
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  padding: 30px;
+  font-size: 25px;
+   border: 1px solid var(--border-color);
+
+
+  
+}
+
+.contact-section h2 {
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.contact-form {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+  margin-top: 20px;
+}
+
+.contact-form label {
+  margin-top: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--input-bg);
+  color: var(--text-color);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .form-error,
+.contact-form .form-success {
+  margin: 0;
+  font-size: 16px;
+}
+
+.contact-form .form-error {
+  color: #b42318;
+}
+
+.dark .contact-form .form-error {
+  color: #ff8b82;
+}
+
+.contact-form .contact-submit {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: #1a5c84;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.contact-form .form-success {
+  color: #16713a;
+}
+
+.dark .contact-form .form-success {
+  color: #7ddf9a;
 }
 
 @media (max-width: 760px) {

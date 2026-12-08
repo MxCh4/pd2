@@ -3,6 +3,7 @@ import Header from './components/Header';
 import AboutSection from './components/AboutSection';
 import ArtistsSection from './components/ArtistsSection';
 import ConcertsSection from './components/ConcertsSection';
+import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
         <AboutSection />
         <ArtistsSection />
         <ConcertsSection />
+        <ContactSection />
       </main>
 
       <Footer />
