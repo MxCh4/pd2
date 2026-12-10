@@ -1,197 +1,71 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+* {
+  box-sizing: border-box;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
-}
-.app {
-  background-color: rgba(249, 246, 246, 0.964);
-  color:rgba(10, 10, 10, 0.705);
+body {
+  min-width: 320px;
   min-height: 100vh;
+  margin: 0;
+  background: rgba(249, 246, 246, 0.964);
+  color: rgba(10, 10, 10, 0.705);
+  font-family: Cambria, Cochin, Georgia, 'Times New Roman', serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app {
+  --bg-color: rgba(249, 246, 246, 0.964);
+  --surface-color: rgba(43, 154, 202, 0.1);
+  --panel-color: rgba(119, 204, 240, 0.274);
+  --header-color: rgb(26, 92, 132);
+  --text-color: rgba(10, 10, 10, 0.705);
+  --border-color: #dddddd;
+  --input-bg: #ffffff;
+
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   transition: background-color 0.3s, color 0.3s;
 }
 
 .app.dark {
-  background-color: #181818;
-  color: #ffffff;
+  --bg-color: #181818;
+  --surface-color: rgba(62, 47, 43, 0.192);
+  --panel-color: #342d2d;
+  --header-color: #222222;
+  --text-color: #f5f5f5;
+  --border-color: #444444;
+  --input-bg: #303030;
+
+  color-scheme: dark;
+}
+
+.app h1,
+.app h2,
+.app h3,
+.app p {
+  color: var(--text-color);
 }
 
 .header {
@@ -199,20 +73,24 @@
   top: 0;
   z-index: 1000;
   width: 100%;
-  background-color: rgb(26, 92, 132);
-  border-bottom: 1px solid #dddddd;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--header-color);
+  color: var(--text-color);
 }
 
 .header-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 15px 20px;
   display: flex;
+  width: 100%;
+  max-width: 1200px;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 15px 20px;
 }
 
 .logo {
+  flex-shrink: 0;
   color: inherit;
   font-size: 24px;
   font-weight: bold;
@@ -223,37 +101,46 @@
   display: flex;
   align-items: center;
   gap: 25px;
-  
 }
 
 .navigation a {
   color: inherit;
-  text-decoration: none;
   font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-.navigation a:hover {
+.navigation a:hover,
+.navigation a:focus-visible {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .header-actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 12px;
 }
 
 .theme-toggle,
 .hamburger {
-  cursor: pointer;
+  min-height: 40px;
   padding: 8px;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
+  color: inherit;
+  cursor: pointer;
   font-size: 20px;
 }
 
 .hamburger {
   display: none;
+  width: 44px;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
 }
 
@@ -261,173 +148,98 @@
   display: block;
   width: 25px;
   height: 3px;
-  background-color: currentColor;
   border-radius: 2px;
+  background-color: currentColor;
 }
 
-.app.dark .header {
-  background-color: #222222;
-  color: #ffffff;
-  border-bottom-color: #444444;
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  flex: 1;
+  margin: 2rem auto;
+  padding: 0 1rem;
 }
 
-@media (max-width: 768px) {
-  .header-content {
-    flex-wrap: wrap;
-  }
-
-  .hamburger {
-    display: flex;
-  }
-
-  .navigation {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    padding-top: 20px;
-  }
-
-  .navigation.open {
-    display: flex;
-  }
-}
-
-.app {
-  --bg-color: #ffffff;
-  --surface-color: #f4f4f4;
-  --text-color: #222222;
-  --border-color: #dddddd;
-  --input-bg: #ffffff;
-
-  min-height: 100vh;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.app.dark {
-  --bg-color: #181818;
-  --surface-color: #252525;
-  --text-color: #f1f1f1;
-  --border-color: #444444;
-  --input-bg: #303030;
-
-  color-scheme: dark;
-}
-
-.app,
-.app main,
-.app section,
-.app footer {
-  color: var(--text-color);
-  font-size: 30px;
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-}
-
-.app section,
-.app footer {
-  background-color: var(--bg-color);
-
-}
-
-.app footer {
-  font-size: 15px;
-}
-
-.app table {
-  color: var(--text-color);
-  border-color: var(--border-color);
-}
-
-.app th,
-.app td {
-  border-color: var(--border-color);
-}
-
-.app th {
-  background-color: var(--surface-color);
-}
-
-.app input,
-.app textarea,
-.app select {
-  color: var(--text-color);
-  background-color: var(--input-bg);
-  border: 1px solid var(--border-color);
-}
-
-.app button {
-  color: var(--text-color);
-}
-
-#about {
-  background-color: rgba(43, 154, 202, 0.1);
-  border-radius: 2%;
-  
+.main-content > section {
+  margin-bottom: 2rem;
+  scroll-margin-top: 6rem;
 }
 
 #about,
 #artists,
 #koncerty,
 #contact {
-  scroll-margin-top: 100px;
+  border-radius: 12px;
+  background-color: var(--surface-color);
 }
 
-.dark #about {
-  background-color: rgb(34, 34, 34);
+#about {
+  padding: 20px;
 }
 
-.artists-section {
-  padding: 32px 20px;
+#about h2,
+.artists-section h2,
+.concerts-section h2,
+.contact-section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.artists-section h2 {
-  margin: 0 0 24px;
-  text-align: left;
+#about p,
+.contact-section > p {
+  margin: 0 0 1.25rem;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.artists-section,
+.concerts-section {
+  padding: 24px;
 }
 
 .artists-layout {
   display: grid;
-  grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
   align-items: stretch;
-  gap: 32px;
+  gap: 24px;
 }
 
 .artist-grid {
   display: grid;
+  min-width: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
-  gap: 14px;
+  gap: 12px;
 }
 
 .artist-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
+  margin: 0;
   padding: 0;
-  border: 2px solid #ffffff;
-  border-radius: 12px;
-  background: var(--surface-color);
-  color: var(--text-color);
+  border: 3px solid transparent;
+  border-radius: 10px;
+  appearance: none;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  font: inherit;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-.artist-card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+.artist-card:hover,
+.artist-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .artist-card.selected {
-  border-color: #1a5c84;
-  box-shadow: 0 0 0 2px #1a5c84, 0 4px 12px rgba(0, 0, 0, 0.25);
+  border-color: var(--header-color);
 }
 
 .artist-card img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -435,36 +247,45 @@
 
 .artist-detail {
   display: flex;
+  min-width: 0;
+  min-height: 220px;
   flex-direction: column;
   justify-content: center;
-  padding: 30px;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 24px;
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--surface-color), #8ecae6 35%);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-  font-size: 30px;
+  background-color: var(--panel-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.3s;
 }
 
 .artist-detail h3 {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
+  font-size: 30px;
+}
+
+.artist-detail p {
+  font-size: 20px;
+  line-height: 1.45;
 }
 
 .artist-detail-genre,
 .artist-detail-credit {
-  margin-top: 24px;
+  margin-top: 1.25rem;
 }
 
 .artist-detail a {
-  color: inherit;
+  color: #0055aa;
+}
+
+.dark .artist-detail a {
+  color: #8fc8ff;
 }
 
 .concerts-section {
-  padding: 32px 20px;
-}
-
-.concerts-section h2 {
-  margin: 0 0 24px;
-  text-align: left;
+  padding: 24px;
 }
 
 .clock {
@@ -483,19 +304,24 @@
 .concert-filter select {
   max-width: 100%;
   padding: 8px 12px;
-  font: inherit;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--input-bg);
+  color: var(--text-color);
 }
 
 .concert-table-wrapper {
+  width: 100%;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 
 .concert-table {
   width: 100%;
+  min-width: 600px;
   border-collapse: collapse;
-  font-size: 25px;
-  
-
+  color: var(--text-color);
+  font-size: 20px;
 }
 
 .concert-table th,
@@ -505,29 +331,27 @@
   text-align: center;
 }
 
-.app .contact-section {
-  padding: 32px 20px;
-  font-size: 20px;
-  background-color: color-mix(in srgb, var(--surface-color), #8ecae6 35%);
-  border-radius: 12px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-  padding: 30px;
-  font-size: 25px;
-   border: 1px solid var(--border-color);
-
-
-  
+.concert-table th {
+  background-color: var(--surface-color);
 }
 
-.contact-section h2 {
-  margin: 0 0 12px;
-  text-align: left;
+.app .contact-section {
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--panel-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.contact-section > p {
+  margin-bottom: 0;
 }
 
 .contact-form {
   display: grid;
-  gap: 10px;
+  width: 100%;
   max-width: 640px;
+  gap: 10px;
   margin-top: 20px;
 }
 
@@ -537,14 +361,13 @@
 
 .contact-form input,
 .contact-form textarea {
-  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--border-color);
   border-radius: 5px;
   background: var(--input-bg);
   color: var(--text-color);
-  font: inherit;
 }
 
 .contact-form textarea {
@@ -558,7 +381,7 @@
 }
 
 .contact-form .form-error {
-  color: #b42318;
+  color: #b00020;
 }
 
 .dark .contact-form .form-error {
@@ -571,10 +394,9 @@
   padding: 10px 16px;
   border: 0;
   border-radius: 5px;
-  background: #1a5c84;
+  background: var(--header-color);
   color: #ffffff;
   cursor: pointer;
-  font: inherit;
 }
 
 .contact-form .form-success {
@@ -585,29 +407,172 @@
   color: #7ddf9a;
 }
 
-@media (max-width: 760px) {
-  .artists-layout {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 24px;
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 24px 16px;
+  background: var(--header-color);
+  color: var(--text-color);
+  text-align: center;
+}
+
+.footer-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer-copyright {
+  margin: 0;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'logo actions'
+      'nav nav';
+    gap: 8px 12px;
+    padding: 12px 16px;
   }
 
-  .artist-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+  .logo {
+    grid-area: logo;
+    font-size: 20px;
+  }
+
+  .header-actions {
+    grid-area: actions;
+  }
+
+  .hamburger {
+    display: flex;
+    border-color: rgba(10, 10, 10, 0.25);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .hamburger {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .navigation {
+    display: none;
+    width: 100%;
+    grid-area: nav;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--surface-color);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  }
+
+  .navigation.open {
+    display: flex;
+  }
+
+  .navigation a {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 18px;
+  }
+
+  .navigation a:hover,
+  .navigation a:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    text-decoration: none;
+  }
+
+  .main-content {
+    margin: 1.25rem auto;
+    padding: 0 16px;
+  }
+
+  .main-content > section {
+    scroll-margin-top: 8rem;
+  }
+
+  .artists-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
   .artist-detail {
-    padding: 24px;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .artist-detail p,
+  #about p,
+  .contact-section > p {
+    font-size: 1rem;
+  }
+
+  .artist-detail h3 {
+    font-size: 1.5rem;
   }
 
   .concert-table {
-    font-size: 17px;
+    width: max-content;
   }
 }
 
-@media (max-width: 420px) {
-  .artist-detail {
+@media (max-width: 380px) {
+  .header-content {
+    padding: 10px 12px;
+  }
+
+  .logo {
     font-size: 18px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .theme-toggle {
+    min-width: 40px;
+    padding: 6px;
+  }
+
+  .navigation {
+    padding: 6px;
+  }
+
+  .main-content {
+    padding: 0 12px;
+  }
+
+  .artists-section,
+  .concerts-section,
+  .app .contact-section,
+  #about {
+    padding: 16px;
+  }
+
+  .artist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artist-card {
+    aspect-ratio: 16 / 9;
+  }
+
+  .concert-filter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .concert-filter select {
+    width: 100%;
+  }
+
+  .concert-table {
+    min-width: 560px;
+    font-size: 17px;
   }
 }
