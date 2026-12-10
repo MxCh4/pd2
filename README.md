@@ -1,16 +1,59 @@
-# React + Vite
+# Forum muzyczne — React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Strona poświęcona polskiej muzyce i wykonawcom. Zawiera galerię artystów, informacje o koncertach, filtrowanie wydarzeń według wykonawcy oraz formularz kontaktowy.
 
-Currently, two official plugins are available:
+## Technologie
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- JavaScript
+- HTML
+- CSS
+- Vite
+- Node.js i npm
+- GitHub Actions
+- GitHub Pages
 
-## React Compiler
+## Uruchomienie lokalne
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Sklonuj repozytorium i przejdź do katalogu projektu:
 
-## Expanding the Oxlint configuration
+```bash
+git clone https://github.com/MxCh4/pd2.git
+cd pd2
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Zainstaluj zależności:
+
+```bash
+npm install
+```
+
+Uruchom serwer developerski:
+
+```bash
+npm run dev
+```
+
+## Budowanie
+
+Aby zbudować wersję produkcyjną:
+
+```bash
+npm run build
+```
+
+Gotowe pliki zostaną zapisane w katalogu `dist`.
+
+## Funkcje
+
+- Przełączanie jasnego i ciemnego motywu.
+- Nawigacja mobilna otwierana przyciskiem hamburgera.
+- Galeria artystów z opisami, gatunkami oraz informacjami o źródłach zdjęć.
+- Tabela koncertów z filtrowaniem według wykonawcy.
+- Zegar wyświetlający aktualną datę i godzinę.
+- Formularz kontaktowy z walidacją pól; formularz nie wysyła wiadomości na serwer.
+
+## Linki
+
+- Repozytorium: [github.com/MxCh4/pd2](https://github.com/MxCh4/pd2)
+- Opublikowana strona: [mxch4.github.io/pd2](https://mxch4.github.io/pd2/)
